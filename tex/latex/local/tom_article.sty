@@ -1,0 +1,653 @@
+%version 2
+%design inspired by evan, cjq, and reuben, Hahn
+\ProvidesPackage{tom_article}
+
+\newif\iftombasic\tombasictrue
+\newif\iftomthm\tomthmtrue
+\newif\iftomfancy\tomfancyfalse
+\newif\iftomfigs\tomfigstrue
+\newif\iftomextras\tomextrastrue
+\newif\iftomlinks\tomlinkstrue
+\newif\iftomtitling\tomtitlingfalse
+\newif\iftomnotes\tomnotesfalse
+\newif\iftomintro\tomintrofalse
+
+\DeclareOption{notes}{\tomthmfalse\tomfancytrue\tomnotestrue\tomintrotrue\tomtitlingtrue}
+\DeclareOption{handout}{\tomthmfalse\tomfancytrue\tomtitlingtrue} %\tomnotestrue
+
+\DeclareOption{bare}{\tombasicfalse}
+% \DeclareOption{nothm}{\tomthmfalse}
+\DeclareOption{nofigs}{\tomfigsfalse}
+\DeclareOption{limited}{\tomextrasfalse}
+\DeclareOption{nolinks}{\tomlinksfalse}
+% \DeclareOption{widetitle}{\tomtitlingfalse}
+
+\ProcessOptions\relax
+
+\iftombasic
+    \RequirePackage[american]{babel}
+    \RequirePackage[utf8]{inputenc}
+    \RequirePackage{mathrsfs, amsmath, amssymb, amsfonts, geometry, mathtools, multicol, relsize, csquotes, todonotes}
+    \geometry{margin=3cm}
+\fi
+
+
+
+%%%%%%%%%%%%%
+% if this ever causes problems, move this to very end
+
+%\renewcommand{\familydefault}{\sfdefault}
+\renewcommand\thefootnote{\textcolor{black}{\arabic{footnote}}}
+
+\setlength{\parskip}{0.2em}
+
+% Mathematical font letters
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Y}{\mathbb{Y}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\I}{\mathbb{I}}
+
+\newcommand{\mtca}{\mathcal{A}}
+\newcommand{\mtcb}{\mathcal{B}}
+\newcommand{\mtcc}{\mathcal{C}}
+\newcommand{\mtcd}{\mathcal{D}}
+\newcommand{\mtce}{\mathcal{E}}
+\newcommand{\mtcf}{\mathcal{F}}
+\newcommand{\mtcg}{\mathcal{G}}
+\newcommand{\mtch}{\mathcal{H}}
+\newcommand{\mtci}{\mathcal{I}}
+\newcommand{\mtcj}{\mathcal{J}}
+\newcommand{\mtck}{\mathcal{K}}
+\newcommand{\mtcl}{\mathcal{L}}
+\newcommand{\mtcm}{\mathcal{M}}
+\newcommand{\mtcn}{\mathcal{N}}
+\newcommand{\mtco}{\mathcal{O}}
+\newcommand{\mtcp}{\mathcal{P}}
+\newcommand{\mtcq}{\mathcal{Q}}
+\newcommand{\mtcr}{\mathcal{R}}
+\newcommand{\mtcs}{\mathcal{S}}
+\newcommand{\mtct}{\mathcal{T}}
+\newcommand{\mtcu}{\mathcal{U}}
+\newcommand{\mtcv}{\mathcal{V}}
+\newcommand{\mtcw}{\mathcal{W}}
+\newcommand{\mtcx}{\mathcal{X}}
+\newcommand{\mtcz}{\mathcal{Z}}
+
+\newcommand{\mfkG}{\mathfrak{G}}
+\newcommand{\mfkH}{\mathfrak{H}}
+\newcommand{\mfkN}{\mathfrak{N}}
+\newcommand{\mfkO}{\mathfrak{O}}
+\newcommand{\mfkP}{\mathfrak{P}}
+\newcommand{\mfkQ}{\mathfrak{Q}}
+\newcommand{\mfkS}{\mathfrak{S}}
+\newcommand{\mfkX}{\mathfrak{X}}
+\newcommand{\mfkY}{\mathfrak{Y}}
+\newcommand{\mfkZ}{\mathfrak{Z}}
+\newcommand{\mfka}{\mathfrak{a}}
+\newcommand{\mfkb}{\mathfrak{b}}
+\newcommand{\mfkc}{\mathfrak{c}}
+\newcommand{\mfkd}{\mathfrak{d}}
+\newcommand{\mfkg}{\mathfrak{g}}
+\newcommand{\mfkh}{\mathfrak{h}}
+\newcommand{\mfkl}{\mathfrak{l}}
+\newcommand{\mfkm}{\mathfrak{m}}
+\newcommand{\mfkn}{\mathfrak{n}}
+\newcommand{\mfkp}{\mathfrak{p}}
+\newcommand{\mfkq}{\mathfrak{q}}
+\newcommand{\mfkt}{\mathfrak{t}}
+\newcommand{\mfkz}{\mathfrak{z}}
+
+\newcommand{\mscrf}{\mathscr{F}}
+\newcommand{\mscrh}{\mathscr{H}}
+\newcommand{\mscrl}{\mathscr{L}}
+\newcommand{\mscrs}{\mathscr{S}}
+
+\newcommand{\eps}{\varepsilon}
+
+\providecommand{\half}{\frac{1}{2}}
+
+\DeclareMathOperator*{\lcm}{lcm}
+\DeclareMathOperator*{\argmin}{arg min}
+\DeclareMathOperator*{\coker}{coker}
+
+\newcommand{\bracket}[1]{\lbrack #1 \rbrack}
+\newcommand{\bigbracket}[1]{\big\lbrack #1 \big\rbrack}
+\newcommand{\biggbracket}[1]{\bigg\lbrack #1 \bigg\rbrack}
+\newcommand{\angles}[1]{\langle #1 \rangle}
+
+\newcommand{\vocab}[1]{\textbf{\color{Blue} #1}}
+\providecommand{\alert}{\vocab}
+\newcommand{\checkthis}{\textbf{\color{red} CHECK THIS}}
+
+\newcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\floor}[1]{\left \lfloor #1 \right \rfloor}
+\newcommand{\bs}{\backslash}
+\newcommand{\noin}{\noindent}
+\providecommand{\stack}[2]{\stackanchor{#1}{#2}}
+% for primed sum / sum without zero, do {\vphantom{\sum}}' after the sum
+
+% Multivariable Calculus, NCSSM
+\newcommand{\dpartial}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ddpartial}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\bmat}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\pmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vmat}[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand{\Mes}{\operatorname{Mes}}
+
+% Group Theory, Math 55
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\providecommand{\gln}{\GL_n}
+\providecommand{\sln}{\SL_n}
+\newcommand{\SO}{\operatorname{SO}}
+
+\newcommand{\inclusion}{\hookrightarrow}
+\newcommand{\surject}{\twoheadrightarrow}
+
+% Category Theory
+\providecommand{\homc}{\Hom_\MC}
+\newcommand{\rng}{\mathsf{Rng}}
+\newcommand{\grp}{\mathsf{Grp}}
+\newcommand{\set}{\mathsf{Set}}
+\newcommand{\ptop}{\mathsf{Top}_{\bullet}}
+\newcommand{\sch}{\mathsf{Sch}}
+\newcommand{\calg}{\mathsf{CAlg}}
+\newcommand{\fun}{\mathsf{Fun}}
+\newcommand{\op}{\mathsf{op}}
+\newcommand{\affsch}{\mathsf{AffSch}}
+\newcommand{\rep}{\mathsf{Rep}}
+\newcommand{\alg}{\mathsf{Alg}}
+\newcommand{\Ab}{\mathsf{Ab}}
+\newcommand{\Mod}{\mathsf{Mod}}
+\newcommand{\Vect}{\mathsf{Vect}}
+\newcommand{\pre}{\mathrm{pre}}
+
+
+% Linear Algebra, Math 55
+\newcommand{\Char}{\operatorname{char}}
+\newcommand{\Mor}{\operatorname{Mor}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Endo}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\symm}{\operatorname{symm}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tsym}{\operatorname{TSym}}
+\newcommand{\skw}{\operatorname{skew}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\norm}[1]{\vert \vert #1 \vert \vert}
+\makeatletter
+\newcommand{\bwedge}{\@ifnextchar^\@bwedge{\@bwedge^{\,}}}
+\def\@bwedge^#1{\mathop{\bigwedge\nolimits^{\!#1}}}
+\makeatother
+
+% Topology, Math 55
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\id}{\operatorname{id}}
+
+% Ring & Field Theory, Math 123
+\newcommand{\ok}{\mathcal{O}_K}
+\newcommand{\qrtd}{\q(\sqrt{d})}
+\newcommand{\fp}{\mathbb{F}_p}
+\newcommand{\fq}{\mathbb{F}_q}
+\newcommand{\fpc}{\overline{\mathbb{F}}_p}
+\newcommand{\fqc}{\overline{\mathbb{F}}_q}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\clk}{\operatorname{Cl}_K}
+\newcommand{\okx}{\ok^\times}
+\newcommand{\okxp}{\ok^{\times,+}}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\aut}{\operatorname{Aut}}
+
+% Modular Forms (summer tutorial)
+\providecommand{\mmk}{\MM_k}
+\providecommand{\msk}{\MS_k}
+\providecommand{\sltz}{\SL_2(\z)}
+\providecommand{\gltq}{\GL_2(\q)}
+\newcommand{\WP}{\raisebox{.15\baselineskip}{\Large\ensuremath{\wp}}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\divi}{\operatorname{div}}
+\providecommand{\abcd}{\begin{pmatrix} a & b \\ c & d \end{pmatrix}}
+\providecommand{\sabcd}{\begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix}}
+\providecommand{\quo}{\sfrac}
+\providecommand{\slantquo}{\faktor}
+\newcommand{\dco}[3]{_{#1}\backslash^{#2}/_{#3}}
+\newcommand{\nsg}{\triangleleft} %normal subgroup
+\newcommand{\nsgeq}{\trianglelefteq}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\nearlyo}{\mathrm{n-o}}
+
+
+% Number Fields, Math 129
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\alphan}{\alpha_1, \dots, \alpha_n}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\spec}{\operatorname{Spec}}
+
+% Algebraic Geometry, Math 137
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\xns}{X_1, \dots, X_n}
+\newcommand{\ov}{\mathcal{O}_V}
+\newcommand{\ratto}{\dashrightarrow}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\providecommand{\pn}{\p^n}
+
+% Group/Ring Theory, Math 122 (CA)
+\newcommand{\isom}{\xrightarrow{\simeq}}
+\providecommand{\glnr}{\gln(\rr)}
+\providecommand{\slnr}{\sln(\rr)}
+\newcommand{\acts}{\curvearrowright}
+
+% Commutative Algebra, Math 221
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\ann}{\operatorname{Ann}}
+\newcommand{\ass}{\operatorname{Ass}}
+\newcommand{\seq}[1]{{#1}_1, \dots, {#1}_n}
+\newcommand{\mspec}{\operatorname{MaxSpec}}
+\providecommand{\rins}{R \inclusion S}
+\newcommand{\hht}{\operatorname{ht}}
+\newcommand{\coht}{\operatorname{coht}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\bl}{\operatorname{Bl}}
+\newcommand{\depth}{\operatorname{depth}}
+
+% Algebraic Geometry/Scheme Theory, Math 232a
+\newcommand{\cont}{\operatorname{Cont}}
+\newcommand{\res}{\operatorname{res}}
+\providecommand{\mfsh}{\mf^{\operatorname{sh}}}
+\newcommand{\ox}{\mathcal{O}_X}
+\newcommand{\oxp}{\mathcal{O}_{X,p}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\psh}{\operatorname{PSh}}
+\newcommand{\ospa}{\mathcal{O}_{\spec A}}
+\newcommand{\ospap}{\mathcal{O}_{\spec A, p}}
+\newcommand{\gxox}{\Gamma(X, \mathcal{O}_X)}
+\newcommand{\xsim}{\xrightarrow{\sim}}
+\newcommand{\pk}{\mathbb{P}_k}
+\newcommand{\pkn}{\mathbb{P}_k^n}
+\newcommand{\akn}{\mathbb{A}_k^n}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\projsb}{\Proj S_\bullet}
+\newcommand{\xij}{x_{i/j}}
+\newcommand{\xji}{x_{j/i}}
+\newcommand{\xijs}{x_{0/i}, \dots, x_{n/i}}
+\newcommand{\xjis}{x_{0/j}, \dots, x_{n/j}}
+\newcommand{\qcoh}{\mathsf{QCoh}}
+
+% Arithmetic of Elliptic Curves
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Prin}{\operatorname{Prin}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\tate}{\operatorname{Tate}}
+
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\sha}{\mathord}{mcy}{"58}
+
+
+% 18.737, Algebraic Groups
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Tens}{\operatorname{Tens}}
+\newcommand{\cst}{\operatorname{cst}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\ssl}{\mathfrak{sl}}
+\newcommand{\Ad}{\operatorname{Ad}}
+
+% 18.715, Representation Theory
+\newcommand{\glv}{\operatorname{GL}(V)}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\glnfq}{\GL_n (\fq)}
+\newcommand{\reg}{\operatorname{Reg}}
+\newcommand{\cclassg}{\C_{\mathrm{class}}(G)}
+\newcommand{\irrrep}{\operatorname{IrrRep}}
+\newcommand{\Inf}{\operatorname{Inf}}
+
+% Math 213a, Advanced Complex Analysis
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\pgl}{\operatorname{PGL}}
+\newcommand{\psl}{\operatorname{PSL}}
+\newcommand{\Log}{\operatorname{Log}}
+
+% Math 223a, Algebraic Number Theory/Local Fields
+\newcommand{\frob}{\operatorname{Fr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\unr}{\operatorname{unr}}
+\newcommand{\ab}{\operatorname{ab}}
+\newcommand{\val}{\operatorname{val}}
+
+% L-functions of modular curves
+\newcommand{\iwa}{\Z_p\lbrack \lbrack T \rbrack \rbrack}
+\newcommand{\zp}{\Z_p}
+\newcommand{\qp}{\Q_p}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\qpb}{\overline{\Q_p}}
+\newcommand{\cp}{\C_p}
+
+% Master thesis
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\str}{\mathrm{str}}
+\newcommand{\ltr}{\mathrm{-tr}}
+\newcommand{\f}{\mathrm{f}}
+\newcommand{\s}{\mathrm{s}}
+\newcommand{\fs}{\mathrm{fs}}
+\newcommand{\tame}{\mathrm{tame}}
+\newcommand{\wild}{\mathrm{wild}}
+
+% p-adic Hodge theory
+\newcommand{\semist}{\mathrm{st}}
+
+% Cohomologies theories
+\newcommand{\etale}{\mathrm{\acute{e}t}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\logdR}{\mathrm{logdR}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\etalec}{\mathrm{\acute{e}t, c}}
+\newcommand{\dRc}{\mathrm{dR, c}}
+\newcommand{\logdRc}{\mathrm{logdR, c}}
+\newcommand{\rigc}{\mathrm{rig, c}}
+\newcommand{\parab}{\mathrm{par}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\ordin}{\mathrm{ord}}
+\newcommand{\multip}{\mathrm{m}}
+\newcommand{\cris}{\mathrm{cris}}
+
+%%%%%%%%%%%%%
+
+\iftomthm
+    \RequirePackage[dvipsnames]{xcolor}
+    \RequirePackage{amsthm, thmtools}
+    \RequirePackage[framemethod=TikZ]{mdframed}
+    
+    \newtheorem{theorem}{Theorem}[section]
+    \newtheorem{prop}[theorem]{Proposition}
+    \newtheorem{lemma}[theorem]{Lemma}
+    \newtheorem{corollary}[theorem]{Corollary}
+    \newtheorem{conjecture}[theorem]{Conjecture}
+    \newtheorem{postulate}[theorem]{Postulate}
+    \theoremstyle{definition}
+    \newtheorem{defn}[theorem]{Definition}
+    \newtheorem{example}[theorem]{Example}
+    \newtheorem{assumption}[theorem]{Assumption}
+    
+    \theoremstyle{remark}
+    \newtheorem{remark}[theorem]{Remark}
+    \newtheorem*{fact}{Fact}
+    \newtheorem*{notation}{Notation}
+    \newtheorem*{note}{Note}
+    
+    % \numberwithin{theorem}{subsection}
+    % \numberwithin{remark}{section}
+\fi
+
+\iftomfancy
+    \RequirePackage[dvipsnames]{xcolor}
+    \RequirePackage{amsthm, thmtools}
+    \RequirePackage[framemethod=TikZ]{mdframed}
+    
+    \definecolor{navyblue}{HTML}{02075D}
+    \definecolor{duke}{HTML}{012169}
+    \definecolor{unc-bg}{HTML}{E7F5FE}
+    \definecolor{darkpurple}{HTML}{330A66}
+    \definecolor{lavender-bg}{HTML}{DCD0FF}
+
+    \mdfdefinestyle{mdbluebox}{%
+		roundcorner = 10pt,
+		linewidth=1pt,
+		skipabove=12pt,
+		innerbottommargin=9pt,
+		skipbelow=2pt,
+		linecolor=blue,
+		nobreak=true,
+		frametitlerule=true,
+		frametitlefont=\normalfont\bfseries\color{white},
+		backgroundcolor=unc-bg!50,
+		frametitlebackgroundcolor=navyblue!80,
+	}
+	%%%%%%%%%%%% not used as of now (problems with frametitle). might change
+	\declaretheoremstyle[
+		%headfont=\normalfont\bfseries\color{navyblue},
+		mdframed={style=mdbluebox},
+		headpunct={\\[3pt]},
+		postheadspace={0pt}
+	]{thmbluebox}
+	%%%%%%%%%%%%
+    \mdfdefinestyle{mdNCbluebox}{%
+		roundcorner = 10pt,
+		linewidth=1pt,
+		skipabove=12pt,
+		innerbottommargin=9pt,
+		skipbelow=2pt,
+		linecolor=duke,
+		nobreak=true,
+		backgroundcolor=unc-bg!50,
+	}
+	\declaretheoremstyle[
+		headfont=\normalfont\bfseries\color{duke},
+		mdframed={style=mdNCbluebox},
+		headpunct={\\[3pt]},
+		postheadspace={0pt}
+	]{thmNCbluebox}
+	\mdfdefinestyle{mdpurplebox}{%
+		roundcorner = 10pt,
+		linewidth=1.2pt,
+		skipabove=12pt,
+		innerbottommargin=9pt,
+		skipbelow=2pt,
+		linecolor=darkpurple,
+		nobreak=true,
+		backgroundcolor=lavender-bg!19,
+	}
+	\declaretheoremstyle[
+		headfont=\normalfont\bfseries\color{black}%darkpurple},
+		mdframed={style=mdpurplebox},
+		headpunct={\\[3pt]},
+		postheadspace={0pt}
+	]{thmpurplebox}
+	\mdfdefinestyle{mdredbox}{%
+		linewidth=0.5pt,
+		skipabove=12pt,
+		frametitleaboveskip=5pt,
+		frametitlebelowskip=0pt,
+		skipbelow=2pt,
+		frametitlefont=\bfseries,
+		innertopmargin=4pt,
+		innerbottommargin=8pt,
+		nobreak=false, %change if this gets annoying
+		backgroundcolor=Apricot!4,
+		linecolor=Sepia,
+	}
+	\declaretheoremstyle[
+		headfont=\bfseries\color{Sepia},
+		mdframed={style=mdredbox},
+		headpunct={\\[3pt]},
+		postheadspace={0pt},
+		spaceabove=4pt,
+	]{thmredbox}
+	\mdfdefinestyle{mdblacknote}{%
+		skipabove=8pt,
+		linewidth=1.2pt,
+		rightline=true,
+		leftline=true,
+		topline=false,
+		bottomline=false,
+		linecolor=black,
+		backgroundcolor=RedViolet!5!gray!5,
+		frametitlealignment=\centering,
+	}
+	\declaretheoremstyle[
+		headfont=\bfseries,
+		bodyfont=\normalfont,
+		spaceabove=2pt,
+		spacebelow=0pt,
+		mdframed={style=mdblacknote}
+	]{thmblacknote}
+	\mdfdefinestyle{mdbluenote}{%
+		skipabove=8pt,
+		linewidth=2pt,
+		rightline=true,
+		leftline=true,
+		topline=false,
+		bottomline=false,
+		linecolor=BlueViolet,
+		backgroundcolor=white!10!BlueViolet!5,
+		frametitlealignment=\centering,
+	}
+	\declaretheoremstyle[
+		headfont=\bfseries,
+		bodyfont=\normalfont,
+		spaceabove=2pt,
+		spacebelow=0pt,
+		mdframed={style=mdbluenote}
+	]{thmbluenote}
+	\mdfdefinestyle{mdbrownnote}{%
+		skipabove=8pt,
+		linewidth=3pt,
+		rightline=false,
+		leftline=true,
+		topline=false,
+		bottomline=false,
+		linecolor=Sepia,
+		backgroundcolor=gray!10!brown!8,
+		frametitlealignment=\centering,
+	}
+	\declaretheoremstyle[
+		headfont=\bfseries,
+		bodyfont=\normalfont,
+		spaceabove=2pt,
+		spacebelow=0pt,
+		mdframed={style=mdbrownnote}
+	]{thmbrownnote}
+	\newmdenv[%
+	    skipabove=8pt,
+	    linewidth=0pt,
+	    hidealllines=true,
+	    align=center,
+	    leftmargin=2cm,
+	    rightmargin=2cm,
+	    innertopmargin=12pt,
+	    innerbottommargin=10pt,
+	    backgroundcolor=gray!15!,
+	]{centergraybox}
+    
+    \theoremstyle{plain}	\declaretheorem[style=thmbluenote,name=Theorem,numberwithin=section]{theorem}
+    \declaretheorem[style=thmbluenote,name=Conjecture,numberwithin=section]{conjecture}
+	\declaretheorem[name=Lemma,sibling=theorem]{lemma}
+	\declaretheorem[style=thmblacknote,name=Proposition,sibling=theorem]{prop}
+	\declaretheorem[name=Corollary,sibling=theorem]{corollary}
+	\declaretheorem[style=thmbluenote,name=Theorem,numbered=no]{theorem*}
+	\declaretheorem[name=Lemma,sibling=theorem]{lemma*}
+	\declaretheorem[style=thmblacknote,name=Proposition,numbered=no]{prop*}
+	\declaretheorem[name=Corollary,numbered=no]{corollary*}
+        \declaretheorem[name=Fact,sibling=theorem]{fact}
+	\declaretheorem[name=Fact,numbered=no]{fact*}
+
+    \theoremstyle{definition}	
+	\declaretheorem[name=Example,sibling=theorem]{example}
+	\declaretheorem[name=Example,numbered=no]{example*}
+	
+	\declaretheorem[name=Remark,sibling=theorem]{remark}
+	\declaretheorem[name=Remark,numbered=no]{remark*}
+	\declaretheorem[name=Author's Note,sibling=theorem]{autnote}
+	\declaretheorem[name=Author's Note,numbered=no]{autnote*}
+        \declaretheorem[name=Notation,sibling=theorem]{notation}
+	\declaretheorem[name=Notation,numbered=no]{notation*}
+	\declaretheorem[name=Exercise,sibling=theorem]{exercise}
+	\declaretheorem[name=Exercise,numbered=no]{exercise*}
+	
+	\declaretheorem[name=Definition,sibling=theorem]{defn}
+	\declaretheorem[name=Definition,numbered=no]{defn*}
+	\declaretheorem[name=Problem,sibling=theorem]{problem}
+	\declaretheorem[name=Problem,numbered=no]{problem*}
+	\declaretheorem[name=Property,sibling=theorem]{property}
+	\declaretheorem[name=Property,numbered=no]{property*}
+	\declaretheorem[style=thmbrownnote,name=Idea,sibling=theorem]{idea}
+	\declaretheorem[style=thmbrownnote,name=Idea,numbered=no]{idea*}
+	\declaretheorem[name=Claim,sibling=theorem]{claim}
+	\declaretheorem[name=Claim,numbered=no]{claim*}
+	
+
+    \newenvironment{question}{\centergraybox\centering}{\endcentergraybox}
+    \renewenvironment{quote}{\centergraybox\centering\itshape}{\endcentergraybox}
+	
+	\declaretheorem[name=Definition,sibling=theorem]{definition}
+% 	\declaretheorem[style=thmgraybox,name=Question,numbered=no]{ques}
+% 	\declaretheorem[style=thmgraybox,name=no,numbered=no]{quote*}
+\fi
+
+\iftomfigs
+    \RequirePackage{float, subfig, asymptote, tikz, tikz-cd}
+    \usetikzlibrary{arrows}
+    \RequirePackage{svg}
+    %\usetikzlibrary{patterns}
+\fi
+
+\iftomextras
+    \RequirePackage{esint, bbm}
+    \RequirePackage[makeroom]{cancel}
+    \RequirePackage{xfrac, faktor, nicefrac}
+    \RequirePackage{stmaryrd}
+    \RequirePackage[shortlabels]{enumitem}
+    \RequirePackage{ytableau}
+    \RequirePackage{epic}
+    \RequirePackage{stackengine}
+\fi
+
+\iftomlinks 
+	\RequirePackage{hyperref} 
+	\hypersetup{colorlinks=true,citecolor=RawSienna,linkcolor=BlueViolet,urlcolor=Blue} 
+	\RequirePackage[backend=biber, maxbibnames=99, style=alphabetic, sorting=nyt]{biblatex} 
+\fi
+
+\iftomtitling
+  \RequirePackage{titling}
+  \pretitle{\begin{center}\bfseries\LARGE}
+  \posttitle{\end{center}}
+  \preauthor{\begin{center} \large}
+  \postauthor{\vspace{-6pt} \end{center}}
+  \predate{\begin{center} \large}
+  \postdate{\vspace{-10pt} \end{center}}
+\fi
+
+\iftomnotes
+    \RequirePackage{fancyhdr}
+    
+    \pagestyle{fancy}
+    \fancyhf{}
+    \rhead{\rightmark}
+    \lhead{\thetitle}
+    \lfoot{Tommaso Lucantoni} % can use either \theauthor or Tommaso Lucantoni
+    \rfoot{Page \thepage}
+    \renewcommand\sectionmark[1]{\markright{#1}}
+    \renewcommand\subsectionmark[1]{\relax}
+    
+    \setlength{\headheight}{15pt}
+    \setlength{\footskip}{30pt}
+    %\setlength{\voffset}{-1.0in}
+    %\setlength{\hoffset}{-1.0in}
+\fi
+
+\iftomintro
+    \setcounter{section}{-1}
+\fi
